@@ -1,0 +1,25 @@
+{
+  "name": "svelte-boilerplate-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"pnpm --filter api dev\" \"pnpm --filter web dev\"",
+    "dev:api": "pnpm --filter api dev",
+    "dev:web": "pnpm --filter web dev",
+    "build": "pnpm --filter api build && pnpm --filter web build",
+    "check": "pnpm --filter api typecheck && pnpm --filter web check",
+    "lint": "pnpm --filter api lint && pnpm --filter web lint",
+    "format": "pnpm --filter web format",
+    "test": "pnpm --filter api test && pnpm --filter web test:unit --run --project server",
+    "db:generate": "pnpm --filter api db:generate",
+    "db:migrate": "pnpm --filter api db:migrate",
+    "db:push": "pnpm --filter api db:push",
+    "db:seed": "pnpm --filter api db:seed",
+    "db:studio": "pnpm --filter api db:studio"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.1"
+  }
+}

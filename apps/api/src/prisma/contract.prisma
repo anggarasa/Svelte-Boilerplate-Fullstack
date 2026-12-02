@@ -1,0 +1,49 @@
+// use prisma-8
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id            Uuid               @id @onCreate(uuid(7))
+  email         String             @unique
+  name          String
+  passwordHash  String
+  role          Role               @default(USER)
+  posts         Post[]
+  refreshTokens RefreshToken[]
+  createdAt     temporal.CreatedAt
+  updatedAt     temporal.UpdatedAt
+}
+
+model RefreshToken {
+  id             Uuid               @id @onCreate(uuid(7))
+  tokenHash      String             @unique
+  family         String
+  user           User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId         Uuid
+  expiresAt      DateTime
+  revokedAt      DateTime?
+  replacedByHash String?
+  userAgent      String?
+  ipAddress      String?
+  createdAt      temporal.CreatedAt
+
+  @@index([userId])
+  @@index([family])
+}
+
+model Post {
+  id        Uuid               @id @onCreate(uuid(7))
+  title     String
+  body      String
+  published Boolean            @default(true)
+  author    User               @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId  Uuid
+  createdAt temporal.CreatedAt
+  updatedAt temporal.UpdatedAt
+
+  @@index([authorId])
+  @@index([createdAt])
+}

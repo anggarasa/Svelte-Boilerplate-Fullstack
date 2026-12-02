@@ -1,0 +1,10 @@
+packages:
+  - 'apps/*'
+
+engineStrict: true
+allowBuilds:
+  esbuild: true
+  '@prisma/engines': true
+  prisma: true
+minimumReleaseAgeExclude:
+  - concurrently@10.1.0
