@@ -40,7 +40,7 @@ pnpm install
 2. **Configure environment files**
 
 - Backend (`apps/api/.env` — copy from `apps/api/.env.example`):
-  - `DATABASE_URL="postgresql://postgres:anggara-sa@127.0.0.1:5432/svelte_boilerplate_fullstack"`
+  - `DATABASE_URL="postgresql://postgres:GANTI_SANDI@127.0.0.1:5432/svelte_boilerplate_fullstack"`
   - `CORS_ORIGIN=http://localhost:5173`
   - `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET` (at least 16 characters each)
 - Frontend (`apps/web/.env` — copy from `apps/web/.env.example`):
